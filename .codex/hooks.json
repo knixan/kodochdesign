@@ -1,0 +1,31 @@
+{
+  "description": "Samma hookar som i .claude/settings.json: stoppar git commit/push och lintar filer efter apply_patch. Skripten ligger i .claude/hooks/.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^Bash$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/.claude/hooks/blockera-git.mjs\"",
+            "timeout": 10,
+            "statusMessage": "Kontrollerar git-kommandot"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^apply_patch$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/.claude/hooks/formatera-och-linta.mjs\"",
+            "timeout": 60,
+            "statusMessage": "Lintar ändrade filer"
+          }
+        ]
+      }
+    ]
+  }
+}

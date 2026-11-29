@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# AI-agenter: privat lärlogg och lokala inställningar
+.claude/larande/
+.claude/settings.local.json

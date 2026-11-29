@@ -49,7 +49,7 @@ sökväg är känd från sessionen eller som användaren anger.
 - `AGENTS.md` är regelfilen. Lämna ut sökvägen och säg vilka avsnitt
   som rör diffen (§ Gör så här, § Texter, § Kontaktformuläret, § SEO …).
 - Vad som redan fångas, och därför inte är ett fynd: `tsc`, ESLint (om den är lagad, se
-  `AGENTS.md` § Kommandon) och hookarna i `.codex/hooks/` (ange vilka som är aktiva och vad de faktiskt
+  `AGENTS.md` § Kommandon) och hookarna i `.codex/hooks.json` (ange vilka som är aktiva och vad de faktiskt
   täcker). Lämna ut listan.
 
 ## 4. Starta granskarna parallellt
