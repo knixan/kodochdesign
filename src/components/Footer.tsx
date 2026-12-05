@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import BrandMark from "./brand-mark";
 import Link from "next/link";
 import { FaLinkedin, FaFacebook, FaInstagram } from "react-icons/fa";
 import { FiMail, FiMapPin } from "react-icons/fi";
@@ -37,17 +37,11 @@ export default function Footer() {
   ];
 
   return (
-    <footer id="footer" className="border-t border-white/5 px-6 py-14">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[2fr_2fr_1.5fr_auto] gap-10">
+    <footer id="footer" className="border-t border-paper/15 bg-sage px-5 py-12 text-paper sm:px-8">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[2fr_2fr_1.5fr_auto] gap-10">
         <div>
-          <Image
-            src="/kodochdesignloggo2.png"
-            alt="Logga Kod & Design"
-            width={1080}
-            height={480}
-            className="h-10 w-auto mb-4"
-          />
-          <p className="text-xs text-slate-500 mb-5">{t("footer.copyright")}</p>
+          <BrandMark onDark />
+          <p className="mt-3 mb-5 text-xs text-sand">{t("footer.copyright")}</p>
           <div className="flex gap-3">
             {socials.map(({ icon: Icon, href, label }) => (
               <a
@@ -56,7 +50,7 @@ export default function Footer() {
                 aria-label={label}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-slate-400 hover:text-white hover:border-violet-500/50 transition-colors"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-sand hover:text-paper hover:border-paper transition-colors"
               >
                 <Icon />
               </a>
@@ -65,17 +59,17 @@ export default function Footer() {
         </div>
 
         <div>
-          <h4 className="text-sm font-semibold text-white mb-4">
+          <h4 className="text-sm font-semibold text-paper mb-4">
             {t("footer.contactHeading")}
           </h4>
-          <ul className="space-y-3 text-sm text-slate-400">
+          <ul className="space-y-3 text-sm text-sand">
             <li className="flex items-center gap-3">
               <FiMail className="shrink-0" />
               <a
                 href="mailto:kontakt@kodochdesign.se"
-                className="hover:text-white transition-colors"
+                className="hover:text-paper transition-colors"
               >
-                kontakt@kodochdesign.se
+                {t("footer.email")}
               </a>
             </li>
             <li className="flex items-center gap-3">
@@ -86,7 +80,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h4 className="text-sm font-semibold text-white mb-4">
+          <h4 className="text-sm font-semibold text-paper mb-4">
             {t("footer.navHeading")}
           </h4>
           <ul className="space-y-2 text-sm">
@@ -94,7 +88,7 @@ export default function Footer() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-slate-400 hover:text-white transition-colors"
+                  className="text-sand hover:text-paper transition-colors"
                 >
                   {link.label}
                 </Link>

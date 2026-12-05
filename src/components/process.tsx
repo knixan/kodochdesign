@@ -12,9 +12,9 @@ export default function Process() {
   }[];
 
   return (
-    <section id="arbetssatt" className="py-16 md:py-20 px-6 scroll-mt-16">
-      <div className="max-w-6xl mx-auto">
-        <SectionHeading eyebrow={t("process.eyebrow")} className="mb-12">
+    <section id="arbetssatt" className="scroll-mt-20 border-y border-sand px-5 py-16 sm:px-8 md:py-24">
+      <div className="max-w-7xl mx-auto">
+        <SectionHeading eyebrow={t("process.eyebrow")} align="left" className="mb-10">
           {t("process.heading")}
         </SectionHeading>
 
@@ -22,22 +22,20 @@ export default function Process() {
           {steps.map((step, i) => (
             <li
               key={step.title}
-              className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
+              className="flex min-w-0 items-start gap-4 border-t border-sage/35 pt-5 lg:block"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-r from-violet-600 to-blue-500 text-sm font-semibold text-white mb-4">
-                {i + 1}
+              <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full bg-sand font-mono text-sm text-sage lg:mb-4">
+                {String(i + 1).padStart(2, "0")}
               </span>
-              <h3 className="text-base font-semibold text-white mb-2">
-                {step.title}
-              </h3>
-              <p className="text-sm text-slate-400 leading-relaxed">
-                {step.text}
-              </p>
+              <div>
+                <h3 className="mb-2 text-base font-semibold">{step.title}</h3>
+                <p className="text-sm leading-relaxed">{step.text}</p>
+              </div>
             </li>
           ))}
         </ol>
 
-        <p className="max-w-2xl mx-auto text-center text-sm text-slate-300 leading-relaxed">
+        <p className="max-w-2xl text-sm leading-relaxed text-ink">
           {t("process.engagement")}
         </p>
       </div>

@@ -7,69 +7,97 @@
     "contact": "Contact",
     "language": "Language",
     "openMenu": "Open menu",
-    "pricing": "Pricing"
+    "pricing": "Pricing",
+    "closeMenu": "Close menu"
   },
   "hero": {
-    "badge": "UI designer & full-stack developer",
-    "titleStart": "From design",
-    "titleHighlight": "to code.",
-    "subtitle": "I design and build websites.",
-    "description": "Design in Figma, frontend in React and Next.js, and backend when needed.",
-    "iconDesign": "UI design in Figma",
-    "iconFrontend": "Frontend",
-    "iconResponsive": "Responsive",
-    "iconBackend": "Backend",
-    "cta": "Book a call",
-    "ctaSecondary": "See my projects"
+    "badge": "Full-stack developer for small businesses",
+    "titleStart": "From problem to",
+    "titleHighlight": "working system.",
+    "description": "I’m Josefine, and I build web apps, online shops and websites for small businesses. I start by understanding how you work and what takes up your time. Then I build what you need, from the database to the interface.",
+    "cta": "Tell me what you need",
+    "ctaSecondary": "See what I’ve built",
+    "availability": "Östergötland and remote · longer assignments too",
+    "imageAlt": "Laptop on a wooden desk with code in Visual Studio Code on the screen."
   },
   "services": {
     "eyebrow": "Services",
     "heading": "How I can help you",
-    "design": {
-      "title": "UI Design in Figma",
-      "description": "I draw up the pages in Figma – layout, colours and typography – so you can see how everything will look before a single line of code is written.",
+    "analysis": {
+      "title": "Understand what needs solving",
+      "description": "I get to know how you work today and what takes up unnecessary time. Then I suggest the simplest solution that does the job.",
       "tags": [
-        "Figma",
-        "Web design",
-        "Layout"
+        "Problem analysis",
+        "Quote"
       ]
     },
-    "frontend": {
-      "title": "Frontend Development",
-      "description": "I turn design into fast, accessible and responsive code that looks sharp on mobile, tablet and desktop.",
+    "systems": {
+      "title": "Web apps and systems",
+      "description": "Login, database, admin panel, PDF invoices, payments and subscriptions. The app can be installed on a phone.",
       "tags": [
         "React",
         "Next.js",
-        "TypeScript",
-        "Tailwind"
-      ]
-    },
-    "graphic": {
-      "title": "Graphic Design",
-      "description": "Logo, brand identity and social media content – so your brand looks cohesive, online and offline.",
-      "tags": [
-        "Logo",
-        "Brand identity",
-        "Social media"
-      ]
-    },
-    "backend": {
-      "title": "Backend & Integrations",
-      "description": "When the project needs more than an interface: databases, APIs, authentication and payments – built to hold up as requirements grow.",
-      "tags": [
         "Node.js",
         "PostgreSQL",
-        "API"
+        "Stripe"
+      ]
+    },
+    "websites": {
+      "title": "Websites and online shops",
+      "description": "Fast sites that show up in search, with checkout when you sell and a CMS where you edit texts and images yourself.",
+      "tags": [
+        "Next.js",
+        "Sanity",
+        "SEO"
+      ]
+    },
+    "design": {
+      "title": "Design and visual identity",
+      "description": "Logo, colours and typefaces. I draw the interface in Figma before I build it, so you can see how it will look.",
+      "tags": [
+        "Figma",
+        "Logo",
+        "Visual identity"
       ]
     }
   },
+  "consulting": {
+    "eyebrow": "Consulting",
+    "heading": "Does your company need a developer for a while?",
+    "text": "I also take on longer assignments as a full-stack developer. I write tests for what matters and let CI check the code on every change. On site in Östergötland or remote.",
+    "tags": [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Node.js",
+      "PostgreSQL",
+      "Vitest",
+      "GitHub Actions"
+    ],
+    "cta": "Get in touch about an assignment"
+  },
   "projects": {
     "eyebrow": "Projects",
-    "heading": "Projects I've helped create",
-    "subtitle": "A selection where I've done the design, or both the design and the build. Click an image to view it larger.",
-    "roles": {
-      "design": "Design",
-      "designDev": "Design & development"
+    "heading": "What I’ve built",
+    "subtitle": "Client work and my own projects. I designed and built all of them myself. Click an image to see it larger.",
+    "labels": {
+      "client": "Client project",
+      "own": "Own project",
+      "ongoing": "In progress"
+    },
+    "ownHeading": "My own projects right now",
+    "case": {
+      "name": "Skeninge VVS",
+      "heading": "From website to a custom invoicing system",
+      "paragraph1": "Skeninge VVS is a plumbing and heating company in Skänninge. First I built the company’s website. Then I built a system around how the company works: jobs, customers, quotes and PDF invoices with ROT tax deduction and reverse-charge VAT. The wholesaler’s price lists can be imported directly, and everything works on a phone out on the job.",
+      "paragraph2": "That work grew into Knegarloggen: the same idea as a service for more small business owners.",
+      "tags": [
+        "Next.js",
+        "PostgreSQL",
+        "PDF invoices",
+        "ROT"
+      ],
+      "imageAlt": "The Skeninge VVS website on desktop, tablet and phone."
     },
     "items": {
       "visitum": {
@@ -77,20 +105,23 @@
         "description": "Landing page design for a booking and patient record system for clinics."
       },
       "nathanget": {
+        "name": "Näthänget",
         "type": "Web & mobile app",
-        "description": "A meeting place for young people with profiles, guestbooks, a message board and group chat. Web and mobile app sharing one backend."
+        "description": "A meeting place for young people with profiles, guestbooks, graffiti walls and group chat."
       },
       "knegarloggen": {
-        "type": "SaaS application",
-        "description": "Job log and invoicing tool for tradespeople with subscriptions, PDF invoices, tax deductions and file uploads."
+        "name": "Knegarloggen",
+        "type": "SaaS product",
+        "description": "Job log and invoicing for small business owners. Three apps from the same code: for tradespeople with ROT, household services with RUT, and freelancers. Stripe subscriptions, and the app can be installed on a phone."
       },
       "motionzone": {
         "type": "Landing page",
         "description": "Landing page design for a dance studio with classes, booking and a web shop."
       },
       "jonnyEriksson": {
-        "type": "E-commerce for an artist",
-        "description": "Web shop for posters and prints with cart, checkout and admin panel. The artist edits texts and images himself via Sanity CMS."
+        "name": "Jonny Eriksson Konst",
+        "type": "Online shop",
+        "description": "Online shop for posters and prints with checkout and an admin panel. The artist edits texts and images directly in Sanity."
       },
       "kladerEfterVader": {
         "type": "Weather app",
@@ -101,12 +132,23 @@
         "description": "Catalog and web shop for B-movies with search, top lists, cart and sign-in."
       },
       "sweetTimeUf": {
-        "type": "E-commerce",
-        "description": "Web shop with product catalog, variant handling, checkout, order management and admin panel."
+        "name": "Sweet Time UF",
+        "type": "Online shop",
+        "description": "Online shop for branded products and sweets with variants, order handling, PDF invoices and an admin panel. Customers upload their own design files."
       },
       "skeningevvs": {
         "type": "Company site",
         "description": "Responsive company site with service pages, team section, Google Maps and SEO optimization."
+      },
+      "hittajobb": {
+        "name": "Hittajobb",
+        "type": "Web app with AI",
+        "description": "Collects job ads from several sources. AI ranks the ads against your search profiles, suggests profiles based on your CV and drafts cover letters."
+      },
+      "workeatout": {
+        "name": "Workeatout",
+        "type": "SaaS product",
+        "description": "Food and training in one app. Pick recipes for the week and get a ready shopping list, a training schedule and a food diary."
       }
     }
   },
@@ -116,32 +158,37 @@
     "steps": [
       {
         "title": "Conversation",
-        "text": "We talk about goals, audience and what's needed – and what isn't."
+        "text": "You tell me how you work and what’s getting in the way. I ask questions until I understand the problem."
       },
       {
-        "title": "Design in Figma",
-        "text": "I draw up the design in Figma so you can see it and give feedback."
+        "title": "Proposal",
+        "text": "You get a proposal and a quote. If needed, I draw the solution in Figma so you can see how it will look."
       },
       {
-        "title": "Development",
-        "text": "The design becomes code. You follow along and see progress continuously."
+        "title": "Building in small steps",
+        "text": "You get to try things early and speak up while it’s still easy to change."
       },
       {
         "title": "Launch",
-        "text": "The site goes live – and I'm still around if you need help afterwards."
+        "text": "I show you how everything works, and I’m still here when you want to change something."
       }
     ],
-    "engagement": "I take on work as an hourly consultant, as defined projects or as an extra pair of hands in your team – on site in Östergötland or remotely."
+    "engagement": "The first conversation is free. I take on projects with a set scope or work by the hour."
   },
   "about": {
     "eyebrow": "About me",
-    "headingStart": "Design and code – ",
-    "headingHighlight": "in one person",
-    "paragraph1": "I'm Josefine and I run Kod & Design. I'm a UI designer and full-stack developer with a focus on frontend, and what I enjoy most is taking an idea all the way from the first sketch in Figma to a finished product in the browser.",
-    "paragraph2": "Because I both design and code, there's no gap between designer and developer – what gets drawn can also be built. I work with React, Next.js, TypeScript and Tailwind, and build the backend with Node.js and PostgreSQL when the project needs it.",
-    "paragraph3": "Clear communication, realistic timelines and delivering what I promise – that's the foundation of everything I do.",
-    "imageAlt": "Josefine, UI designer and full-stack developer at Kod & Design",
-    "cta": "Get in touch"
+    "headingStart": "One contact ",
+    "headingHighlight": "all the way",
+    "paragraph1": "I’m Josefine and I run Kod & Design in Östergötland. I’m a full-stack developer and build in TypeScript with React, Next.js, Node.js and PostgreSQL.",
+    "paragraph2": "I want to understand the business behind the code. When I built for Skeninge VVS, I learned how ROT deduction and reverse-charge VAT must appear on an invoice, so the system would be right.",
+    "paragraph3": "I also do design: logos, visual identities and interfaces in Figma. You talk to the same person from the first conversation to launch.",
+    "imageAlt": "Josefine, full-stack developer at Kod & Design",
+    "cta": "Get in touch",
+    "strengths": [
+      "The same person from idea to launch",
+      "Small businesses and longer assignments",
+      "Östergötland and remote"
+    ]
   },
   "lightbox": {
     "prevImage": "Previous image",
@@ -151,20 +198,20 @@
   },
   "contact": {
     "eyebrow": "Contact",
-    "heading": "Tell me about your project",
-    "subtitle": "I'll get back to you within a few days.",
+    "heading": "What do you need to solve?",
+    "subtitle": "Briefly describe how things work today and what you want to change. I reply within 1–2 business days.",
     "benefits": [
       {
-        "title": "Quick response",
-        "text": "I usually reply within 1–2 business days."
+        "title": "You talk directly to me",
+        "text": "No salesperson and no middleman."
       },
       {
-        "title": "Personal contact",
-        "text": "You talk directly to me – all the way."
+        "title": "The first conversation is free",
+        "text": "You hear what I suggest before anything costs money."
       },
       {
-        "title": "Long-term collaboration",
-        "text": "I want to be your partner, not just a supplier."
+        "title": "Honest advice",
+        "text": "I’ll tell you if something isn’t needed, even if it makes the job smaller."
       }
     ],
     "nameLabel": "Name",
@@ -172,18 +219,20 @@
     "emailLabel": "Email",
     "emailPlaceholder": "your@email.com",
     "messageLabel": "Message",
-    "messagePlaceholder": "Tell me about your project, what you need help with and roughly when you'd like to get started...",
+    "messagePlaceholder": "What does your company do, what do you want to solve and when would you like to start?",
     "sending": "Sending...",
     "send": "Send message",
     "success": "Thanks! I'll be in touch soon.",
-    "error": "Something went wrong. Please try again or email me directly."
+    "error": "Something went wrong. Please try again or email me directly.",
+    "privacy": "I only use your name and email to reply to your message. It is stored in my inbox and deleted when it is no longer needed. Want me to delete it sooner? Email kontakt@kodochdesign.se."
   },
   "footer": {
     "copyright": "© 2026 Kod & Design",
     "contactHeading": "Contact",
     "companyName": "Kod & Design",
     "address": "Östergötland, Sweden",
-    "navHeading": "Navigation"
+    "navHeading": "Navigation",
+    "email": "kontakt@kodochdesign.se"
   },
   "pricing": {
     "title": "Pricing & Packages",

@@ -2,9 +2,9 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import clsx from "clsx";
 import { useTranslate } from "@/locales";
+import BrandMark from "./brand-mark";
 import LanguageSwitcher from "./language-switcher";
 
 const sectionIds = ["home", "tjanster", "projekt", "om-mig", "kontakt"];
@@ -12,25 +12,17 @@ const sectionIds = ["home", "tjanster", "projekt", "om-mig", "kontakt"];
 export default function Navbar() {
   const { t } = useTranslate();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
-  const [isScrolled, setIsScrolled] = useState<boolean>(false);
   const [activeId, setActiveId] = useState<string>("home");
 
   const navLinks = [
     { id: "home", label: t("nav.home") },
-    { id: "tjanster", label: t("nav.services") },
     { id: "projekt", label: t("nav.projects") },
+    { id: "tjanster", label: t("nav.services") },
     { id: "om-mig", label: t("nav.about") },
     { id: "kontakt", label: t("nav.contact") },
   ];
 
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    handleScroll();
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Highlight the link for the section currently in view
+  // Markera länken för sektionen som visas.
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -48,43 +40,26 @@ export default function Navbar() {
   }, []);
 
   return (
-    <nav
-      className={clsx(
-        "fixed top-0 left-0 w-full z-50 transition-all duration-300",
-        isScrolled || isMobileMenuOpen
-          ? "bg-[#060818]/85 backdrop-blur-xl border-b border-white/5"
-          : "bg-transparent",
-      )}
-    >
-      <div className="max-w-6xl mx-auto px-6 h-18 flex justify-between items-center">
-        <Link href="/" aria-label="Kod & Design">
-          <Image
-            src="/kodochdesignloggo2.png"
-            alt="Logga Kod & Design"
-            width={1080}
-            height={480}
-            priority
-            className="h-10 w-auto"
-          />
-        </Link>
+    <nav className="sticky top-0 z-50 border-b border-sand/75 bg-paper/95 backdrop-blur">
+      <div className="mx-auto flex h-17 max-w-[84rem] items-center justify-between gap-2 px-5 sm:px-8">
+        <BrandMark />
 
-        {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-5 lg:gap-8">
           {navLinks.map((link) => (
             <Link
               key={link.id}
               href={`/#${link.id}`}
               className={clsx(
-                "relative py-2 text-sm font-medium transition-colors",
+                "relative inline-flex min-h-11 items-center text-sm font-medium transition-colors",
                 activeId === link.id
-                  ? "text-fuchsia-400"
-                  : "text-slate-300 hover:text-white",
+                  ? "text-sage"
+                  : "text-ink hover:text-sage",
               )}
             >
               {link.label}
               <span
                 className={clsx(
-                  "absolute left-0 -bottom-0.5 h-0.5 w-full rounded-full bg-gradient-to-r from-fuchsia-500 to-violet-500 transition-transform origin-left",
+                  "absolute inset-x-0 bottom-1 h-0.5 bg-sage transition-transform origin-left",
                   activeId === link.id ? "scale-x-100" : "scale-x-0",
                 )}
               />
@@ -96,16 +71,15 @@ export default function Navbar() {
           <LanguageSwitcher />
         </div>
 
-        {/* Mobile menu button */}
         <div className="md:hidden flex items-center gap-2">
           <LanguageSwitcher />
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen((open) => !open)}
-            aria-label={t("nav.openMenu")}
+            aria-label={t(isMobileMenuOpen ? "nav.closeMenu" : "nav.openMenu")}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-menu"
-            className="p-2 text-white rounded-lg hover:bg-white/5 transition-colors"
+            className="grid size-11 shrink-0 place-items-center rounded-lg hover:bg-sand"
           >
             <svg
               className="w-6 h-6"
@@ -128,12 +102,11 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile menu */}
       <div
         id="mobile-menu"
         className={clsx(
-          "md:hidden overflow-hidden transition-all duration-300",
-          isMobileMenuOpen ? "max-h-80 opacity-100" : "max-h-0 opacity-0",
+          "md:hidden",
+          !isMobileMenuOpen && "hidden",
         )}
       >
         <div className="flex flex-col px-6 pb-4">
@@ -143,8 +116,8 @@ export default function Navbar() {
               href={`/#${link.id}`}
               onClick={() => setIsMobileMenuOpen(false)}
               className={clsx(
-                "py-3 text-base font-medium border-b border-white/5 last:border-0",
-                activeId === link.id ? "text-fuchsia-400" : "text-slate-300",
+                "py-3 text-base font-medium border-b border-sand last:border-0",
+                activeId === link.id ? "text-sage" : "text-ink",
               )}
             >
               {link.label}

@@ -2,49 +2,55 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { FiArrowRight } from "react-icons/fi";
+import { FiArrowRight, FiCheck } from "react-icons/fi";
 import { useTranslate } from "@/locales";
 
 export default function AboutUs() {
   const { t } = useTranslate();
+  const strengths = t("about.strengths", { returnObjects: true }) as string[];
 
   return (
-    <section id="om-mig" className="py-16 md:py-20 px-6 scroll-mt-16">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-[2fr_3fr] gap-10 md:gap-14 items-center">
-        <div className="relative mx-auto w-full max-w-64 md:max-w-sm">
-          <div className="absolute -inset-4 rounded-full bg-gradient-to-br from-fuchsia-600/30 to-blue-600/30 blur-2xl" />
-          {/* Gradient ring around the photo */}
-          <div className="relative rounded-full bg-gradient-to-br from-fuchsia-500 to-blue-500 p-1">
-            <div className="relative aspect-square overflow-hidden rounded-full">
-              <Image
-                src="/images/team/josefine.png"
-                alt={t("about.imageAlt")}
-                fill
-                sizes="(min-width: 768px) 384px, 256px"
-                className="object-cover"
-              />
-            </div>
+    <section id="om-mig" className="px-5 py-16 sm:px-8 md:py-24 scroll-mt-20">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-[2fr_3fr] gap-10 md:gap-14 items-center">
+        <div className="relative isolate mx-auto w-full max-w-64 md:max-w-sm">
+          <div aria-hidden="true" className="absolute -inset-2 -z-10 -rotate-6 rounded-[38%_53%_44%_48%] border border-sage/45 bg-sand" />
+          <div className="relative aspect-square overflow-hidden rounded-[38%_53%_44%_48%] bg-sand">
+            <Image
+              src="/images/team/josefine.png"
+              alt={t("about.imageAlt")}
+              fill
+              sizes="(min-width: 768px) 352px, 256px"
+              className="object-cover"
+            />
           </div>
         </div>
 
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-fuchsia-400 mb-3">
+          <p className="studio-label mb-4">
             {t("about.eyebrow")}
           </p>
-          <h2 className="text-3xl md:text-4xl font-bold leading-tight text-white mb-6">
+          <h2 className="mb-6 text-balance text-[clamp(2rem,4.2vw,3.8rem)] font-semibold leading-[1.08] tracking-tight text-ink">
             {t("about.headingStart")}
-            <span className="bg-gradient-to-r from-fuchsia-400 to-violet-400 bg-clip-text text-transparent">
+            <span className="text-sage">
               {t("about.headingHighlight")}
             </span>
           </h2>
-          <div className="space-y-4 text-slate-300 leading-relaxed mb-8">
+          <div className="space-y-4 text-ink leading-relaxed mb-8">
             <p>{t("about.paragraph1")}</p>
             <p>{t("about.paragraph2")}</p>
             <p>{t("about.paragraph3")}</p>
           </div>
+          <ul className="mb-7 space-y-2 text-sm">
+            {strengths.map((strength) => (
+              <li key={strength} className="flex items-center gap-2">
+                <FiCheck className="shrink-0 text-sage" aria-hidden="true" />
+                {strength}
+              </li>
+            ))}
+          </ul>
           <Link
             href="/#kontakt"
-            className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-violet-600 to-blue-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-600/30 hover:shadow-violet-600/50 transition-shadow"
+            className="studio-button"
           >
             {t("about.cta")}
             <FiArrowRight className="group-hover:translate-x-0.5 transition-transform" />

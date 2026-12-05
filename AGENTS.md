@@ -46,7 +46,7 @@ Texterna är det viktigaste på sidan. De här reglerna gäller både `se.json`,
 
 - **Jag, aldrig vi.** Skriv i första person singular på båda språken. Inga team-sektioner, inga "vi", inga andra personer.
 - **Inga tankstreck mitt i svenska meningar** (– eller —). Skriv om med punkt, komma eller kolon. Intervall som "1–2 arbetsdagar" går bra. Engelskan får ha tankstreck.
-- **Påstå bara det hon kan.** Fullstack (React, Next.js, Node.js, PostgreSQL), problemanalys, Figma-design, grafisk profil och logotyp, AI-assisterad utveckling. Hon har **inte** gjort wireframes, klickbara prototyper eller designsystem, och sidan ska inte påstå moln, realtid, distribuerade system eller AI-integration i produkter (RAG o.d.) förrän hon bekräftat det. Osäker? Fråga.
+- **Påstå bara det hon kan.** Fullstack (React, Next.js, Node.js, PostgreSQL), problemanalys, Figma-design, grafisk profil och logotyp, AI-assisterad utveckling. Hon har **inte** gjort wireframes, klickbara prototyper eller designsystem, och sidan ska inte påstå moln, realtid eller distribuerade system förrän hon bekräftat det. AI-funktioner får nämnas som en del av projektet Hittajobb, men inte som en tjänst. Skriv inte ut C#/.NET eller React Native, och kalla PWA:er för appar som går att installera i mobilen, aldrig mobilappar. Osäker? Fråga.
 - **Samma nycklar i båda filerna**, i samma ordning. En nyckel som saknas visar den råa nyckeln (`hero.badge`) på sidan. Lägger du till eller tar bort en nyckel: gör det i båda filerna samtidigt.
 - Engelskan är en översättning, inte en egen text. Ändras svenskan i sak, ändra engelskan.
 - Korta, konkreta meningar. Säg vad kunden får, inte hur duktig hon är.

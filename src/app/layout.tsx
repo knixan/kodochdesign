@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { IBM_Plex_Mono, Inter, Playfair_Display, Poppins } from "next/font/google";
 import { LocalizationProvider } from "@/locales";
 import "./globals.css";
 
@@ -7,22 +7,38 @@ const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700", "800", "900"],
+  preload: false,
+});
+
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["latin"] });
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
+  subsets: ["latin"],
+  weight: "400",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://kodochdesign.se"),
   title: {
-    default: "Kod & Design | UI-designer och fullstackutvecklare i Östergötland",
+    default: "Kod & Design | Fullstackutvecklare för småföretag i Östergötland",
     template: "%s | Kod & Design",
   },
   description:
-    "Jag är UI-designer och fullstackutvecklare med fokus på frontend. Jag designar i Figma och bygger färdiga webbplatser i React och Next.js, med backend när projektet kräver det. Baserad i Östergötland.",
+    "Jag bygger webbappar, webbutiker och hemsidor åt småföretag och tar längre konsultuppdrag. Östergötland och distans.",
   keywords: [
     "UI-design",
     "Figma",
     "frontendutvecklare",
     "frontendkonsult",
     "fullstackutvecklare",
+    "fullstackkonsult",
+    "digital produktutveckling",
+    "applikationsutveckling",
+    "systemutveckling",
+    "webbapp",
+    "e-handel",
+    "småföretag",
     "konsult",
     "webbdesign",
     "webbutveckling",
@@ -53,24 +69,24 @@ export const metadata: Metadata = {
     locale: "sv_SE",
     url: "https://kodochdesign.se",
     siteName: "Kod & Design",
-    title: "Kod & Design | UI-designer och fullstackutvecklare i Östergötland",
+    title: "Kod & Design | Fullstackutvecklare för småföretag i Östergötland",
     description:
-      "UI-designer och fullstackutvecklare med fokus på frontend. Design i Figma och färdiga webbplatser i React och Next.js.",
+      "Jag bygger webbappar, webbutiker och hemsidor åt småföretag och tar längre konsultuppdrag. Östergötland och distans.",
     images: [
       {
-        url: "/images/kodochdesign-hero.png",
+        url: "/images/hero/laptop-code-social.jpg",
         width: 1200,
         height: 630,
-        alt: "Kod & Design | UI-designer och fullstackutvecklare i Östergötland",
+        alt: "Laptop med en webbsida och kod på skärmen i en varm arbetsmiljö.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kod & Design | UI-designer och fullstackutvecklare i Östergötland",
+    title: "Kod & Design | Fullstackutvecklare för småföretag i Östergötland",
     description:
-      "UI-designer och fullstackutvecklare. Från Figma till färdig kod.",
-    images: ["/images/kodochdesign-hero.png"],
+      "Jag bygger webbappar, webbutiker och hemsidor åt småföretag och tar längre konsultuppdrag. Östergötland och distans.",
+    images: ["/images/hero/laptop-code-social.jpg"],
   },
   alternates: {
     canonical: "https://kodochdesign.se",
@@ -83,8 +99,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="sv">
-      <body className={`${poppins.variable} antialiased`}>
+    <html lang="sv" data-scroll-behavior="smooth">
+      <body className={`${inter.variable} ${playfair.variable} ${plexMono.variable} ${poppins.variable} antialiased`}>
         <LocalizationProvider>{children}</LocalizationProvider>
       </body>
     </html>

@@ -1,13 +1,16 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
+import Image from "next/image";
 import { FiChevronLeft, FiChevronRight, FiX } from "react-icons/fi";
 import { useTranslate } from "@/locales";
 
 export interface LightboxImage {
   src: string;
   alt: string;
+  width: number;
+  height: number;
 }
 
 interface LightboxProps {
@@ -24,80 +27,71 @@ export default function Lightbox({
   onChange,
 }: LightboxProps) {
   const { t } = useTranslate();
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
   const prev = () => onChange((index - 1 + images.length) % images.length);
   const next = () => onChange((index + 1) % images.length);
 
   useEffect(() => {
+    const dialog = dialogRef.current;
+    const previousOverflow = document.body.style.overflow;
+    dialog?.showModal();
+    document.body.style.overflow = "hidden";
+    return () => {
+      dialog?.close();
+      document.body.style.overflow = previousOverflow;
+    };
+  }, []);
+
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
       if (e.key === "ArrowRight") onChange((index + 1) % images.length);
       if (e.key === "ArrowLeft")
         onChange((index - 1 + images.length) % images.length);
     };
-    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
     };
-  }, [index, images.length, onClose, onChange]);
+  }, [index, images.length, onChange]);
 
   const navButton =
-    "absolute top-1/2 -translate-y-1/2 z-10 rounded-full bg-white/10 hover:bg-white/20 p-2 text-2xl text-white transition";
+    "grid size-11 place-items-center rounded-full bg-paper text-xl text-ink hover:bg-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper";
 
   return createPortal(
-    <div
-      role="dialog"
-      aria-modal="true"
+    <dialog
+      ref={dialogRef}
       aria-label={images[index].alt}
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/85 backdrop-blur-sm"
-      onClick={onClose}
+      className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none bg-ink/90 p-3 backdrop:bg-transparent"
+      onCancel={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
     >
-      <button
-        type="button"
-        onClick={(e) => {
-          e.stopPropagation();
-          prev();
-        }}
-        aria-label={t("lightbox.prevImage")}
-        className={`${navButton} left-4`}
-      >
-        <FiChevronLeft />
-      </button>
-      <button
-        type="button"
-        onClick={(e) => {
-          e.stopPropagation();
-          next();
-        }}
-        aria-label={t("lightbox.nextImage")}
-        className={`${navButton} right-4`}
-      >
-        <FiChevronRight />
-      </button>
-
-      <div
-        className="relative max-w-[90vw] max-h-[90vh]"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label={t("lightbox.close")}
-          className="absolute -top-4 -right-4 z-10 rounded-full bg-[#0b1028] hover:bg-[#151b3d] border border-white/20 p-2 text-xl text-white transition"
-        >
-          <FiX />
-        </button>
-
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+      <div className="pointer-events-none flex h-full flex-col items-center justify-center gap-3">
+        <div className="pointer-events-auto flex w-full max-w-4xl justify-end">
+          <button type="button" onClick={onClose} aria-label={t("lightbox.close")} className={navButton}>
+            <FiX aria-hidden="true" />
+          </button>
+        </div>
+        <Image
           src={images[index].src}
           alt={images[index].alt}
-          className="max-w-[90vw] max-h-[90vh] object-contain rounded-lg"
+          width={images[index].width}
+          height={images[index].height}
+          sizes="(min-width: 1024px) 896px, 95vw"
+          className="pointer-events-auto h-auto max-h-[72dvh] w-auto max-w-full rounded-lg object-contain lg:max-w-4xl"
         />
+        <div className="pointer-events-auto flex gap-3">
+          <button type="button" onClick={prev} aria-label={t("lightbox.prevImage")} className={navButton}>
+            <FiChevronLeft aria-hidden="true" />
+          </button>
+          <button type="button" onClick={next} aria-label={t("lightbox.nextImage")} className={navButton}>
+            <FiChevronRight aria-hidden="true" />
+          </button>
+        </div>
       </div>
-    </div>,
+    </dialog>,
     document.body,
   );
 }

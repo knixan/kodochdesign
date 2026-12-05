@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { FiZap, FiUser, FiHeart, FiArrowRight } from "react-icons/fi";
+import { FiUser, FiMessageCircle, FiCheckCircle, FiArrowRight } from "react-icons/fi";
 import { useTranslate } from "@/locales";
+import { CONTACT_LIMITS } from "@/lib/contact-limits";
 
-const benefitIcons = [FiZap, FiUser, FiHeart];
+const benefitIcons = [FiUser, FiMessageCircle, FiCheckCircle];
 
 const inputClass =
-  "w-full rounded-lg bg-white/[0.04] border border-white/10 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-violet-500/70 transition-colors";
+  "w-full rounded-lg bg-paper border border-stone px-4 py-2.5 text-sm text-ink placeholder:text-ink/70 focus:border-sage transition-colors";
 
 export default function Contact() {
   const { t } = useTranslate();
@@ -45,30 +46,30 @@ export default function Contact() {
   };
 
   return (
-    <section id="kontakt" className="py-16 md:py-20 px-6 scroll-mt-16">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+    <section id="kontakt" className="studio-panel scroll-mt-20 rounded-t-[2rem] border-t border-sand px-5 py-16 sm:px-8 md:rounded-t-[4rem] md:py-24">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-fuchsia-400 mb-3">
+          <p className="studio-label mb-4">
             {t("contact.eyebrow")}
           </p>
-          <h2 className="text-3xl md:text-4xl font-bold leading-tight text-white mb-2">
+          <h2 className="mb-4 text-balance text-[clamp(2rem,4.2vw,3.8rem)] font-semibold leading-[1.08] tracking-tight text-ink">
             {t("contact.heading")}
           </h2>
-          <p className="text-slate-400 mb-10">{t("contact.subtitle")}</p>
+          <p className="text-ink mb-10">{t("contact.subtitle")}</p>
 
           <ul className="space-y-6">
             {benefits.map((benefit, i) => {
               const Icon = benefitIcons[i % benefitIcons.length];
               return (
                 <li key={benefit.title} className="flex gap-4">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-600/20 border border-violet-500/30 text-lg text-violet-300">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sand text-lg text-ink">
                     <Icon />
                   </span>
                   <div>
-                    <p className="text-sm font-semibold text-white">
+                    <p className="text-sm font-semibold text-ink">
                       {benefit.title}
                     </p>
-                    <p className="text-sm text-slate-400">{benefit.text}</p>
+                    <p className="text-sm text-ink">{benefit.text}</p>
                   </div>
                 </li>
               );
@@ -78,10 +79,10 @@ export default function Contact() {
 
         <form
           onSubmit={handleSubmit}
-          className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 md:p-8 space-y-5"
+          className="space-y-5 rounded-2xl border border-stone/25 bg-paper p-4 sm:p-6 md:p-8"
         >
           <div>
-            <label htmlFor="contact-name" className="block text-xs font-medium text-slate-300 mb-2">
+            <label htmlFor="contact-name" className="block text-xs font-medium text-ink mb-2">
               {t("contact.nameLabel")}
             </label>
             <input
@@ -91,12 +92,14 @@ export default function Contact() {
               value={form.name}
               onChange={handleChange}
               required
+              maxLength={CONTACT_LIMITS.name}
+              autoComplete="name"
               placeholder={t("contact.namePlaceholder")}
               className={inputClass}
             />
           </div>
           <div>
-            <label htmlFor="contact-email" className="block text-xs font-medium text-slate-300 mb-2">
+            <label htmlFor="contact-email" className="block text-xs font-medium text-ink mb-2">
               {t("contact.emailLabel")}
             </label>
             <input
@@ -106,12 +109,14 @@ export default function Contact() {
               value={form.email}
               onChange={handleChange}
               required
+              maxLength={CONTACT_LIMITS.email}
+              autoComplete="email"
               placeholder={t("contact.emailPlaceholder")}
               className={inputClass}
             />
           </div>
           <div>
-            <label htmlFor="contact-message" className="block text-xs font-medium text-slate-300 mb-2">
+            <label htmlFor="contact-message" className="block text-xs font-medium text-ink mb-2">
               {t("contact.messageLabel")}
             </label>
             <textarea
@@ -120,6 +125,7 @@ export default function Contact() {
               value={form.message}
               onChange={handleChange}
               required
+              maxLength={CONTACT_LIMITS.message}
               rows={4}
               placeholder={t("contact.messagePlaceholder")}
               className={`${inputClass} resize-none`}
@@ -129,24 +135,28 @@ export default function Contact() {
           <button
             type="submit"
             disabled={status === "loading"}
-            className="group w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-violet-600 to-blue-500 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-600/30 hover:shadow-violet-600/50 transition-shadow disabled:opacity-60 disabled:cursor-not-allowed"
+            className="studio-button w-full disabled:cursor-not-allowed disabled:opacity-70"
           >
             {status === "loading" ? t("contact.sending") : t("contact.send")}
             {status !== "loading" && (
-              <FiArrowRight className="group-hover:translate-x-0.5 transition-transform" />
+              <FiArrowRight aria-hidden="true" />
             )}
           </button>
 
           {status === "success" && (
-            <p className="text-center text-sm text-cyan-400 font-medium">
+            <p role="status" className="text-center text-sm font-medium text-ink">
               {t("contact.success")}
             </p>
           )}
           {status === "error" && (
-            <p className="text-center text-sm text-red-400 font-medium">
+            <p role="alert" className="text-center text-sm font-semibold text-ink">
               {t("contact.error")}
             </p>
           )}
+
+          <p className="text-xs leading-relaxed text-ink">
+            {t("contact.privacy")}
+          </p>
         </form>
       </div>
     </section>

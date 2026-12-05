@@ -19,15 +19,13 @@ export default function SectionHeading({
     <div className={clsx(centered && "text-center", className)}>
       <p
         className={clsx(
-          "flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-fuchsia-400 mb-3",
+          "studio-label mb-4",
           centered && "justify-center",
         )}
       >
-        {centered && <span className="h-px w-10 bg-fuchsia-400/60" />}
         {eyebrow}
-        {centered && <span className="h-px w-10 bg-fuchsia-400/60" />}
       </p>
-      <h2 className="text-3xl md:text-4xl font-bold leading-tight text-white">
+      <h2 className="text-balance text-[clamp(2rem,4.2vw,3.8rem)] font-semibold leading-[1.08] tracking-tight text-ink">
         {children}
       </h2>
     </div>
