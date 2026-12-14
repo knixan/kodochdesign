@@ -140,8 +140,8 @@
         "type": "Företagssajt",
         "description": "Responsiv företagssajt med tjänstesidor, teamsektion, Google Maps och SEO-optimering."
       },
-      "hittajobb": {
-        "name": "Hittajobb",
+      "jobbsamlaren": {
+        "name": "Jobbsamlaren",
         "type": "Webbapp med AI",
         "description": "Samlar jobbannonser från flera källor. AI rankar annonserna mot dina sökprofiler, föreslår profiler utifrån ditt CV och skriver utkast till personliga brev."
       },

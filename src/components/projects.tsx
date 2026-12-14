@@ -42,8 +42,17 @@ const projects: Project[] = [
 ];
 
 const currentProjects: Project[] = [
-  { key: "hittajobb", label: "own", ongoing: true },
-  { key: "workeatout", label: "own" },
+  {
+    key: "jobbsamlaren",
+    label: "own",
+    ongoing: true,
+    image: { src: "/images/bildexempel/jobbsamlaren.png", width: 1882, height: 1520 },
+  },
+  {
+    key: "workeatout",
+    label: "own",
+    image: { src: "/images/bildexempel/workeatout.png", width: 1931, height: 1566 },
+  },
 ];
 
 const tagClass = "rounded-full border border-stone/30 px-2.5 py-0.5 text-[11px] text-ink";

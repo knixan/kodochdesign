@@ -140,8 +140,8 @@
         "type": "Company site",
         "description": "Responsive company site with service pages, team section, Google Maps and SEO optimization."
       },
-      "hittajobb": {
-        "name": "Hittajobb",
+      "jobbsamlaren": {
+        "name": "Jobbsamlaren",
         "type": "Web app with AI",
         "description": "Collects job ads from several sources. AI ranks the ads against your search profiles, suggests profiles based on your CV and drafts cover letters."
       },
